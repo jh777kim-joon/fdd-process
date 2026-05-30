@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FDD 추진 프로세스</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=Noto+Sans+KR:wght@300;400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0c1714;
+    --ink-2:#18302a;
+    --paper:#f1f2ee;
+    --paper-2:#e6e8e0;
+    --line:#c4ccc2;
+    --accent:#1f6b5a;
+    --accent-2:#36a085;
+    --gold:#a8842f;
+    --green:#2f6b54;
+    --red:#9c3a32;
+    --blue:#2c5878;
+    --muted:#5f6961;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Noto Sans KR',sans-serif;
+    background:var(--paper);color:var(--ink);line-height:1.6;
+    background-image:
+      radial-gradient(circle at 10% 6%, rgba(31,107,90,.06), transparent 42%),
+      radial-gradient(circle at 92% 96%, rgba(168,132,47,.05), transparent 42%);
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+  header{padding:60px 0 34px;border-bottom:2px solid var(--ink)}
+  .eyebrow{font-family:'Space Grotesk',sans-serif;letter-spacing:.3em;text-transform:uppercase;font-size:11.5px;color:var(--accent);font-weight:700}
+  h1{font-family:'Noto Serif KR',serif;font-weight:900;font-size:clamp(32px,5.6vw,58px);line-height:1.05;letter-spacing:-.02em;margin:13px 0 16px}
+  h1 .em{color:var(--accent);font-style:normal}
+  .lede{font-size:16px;color:var(--muted);max-width:680px;font-weight:300}
+
+  /* 3대 산출물 패널 */
+  .triad{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:30px;border:1px solid var(--ink)}
+  @media(max-width:720px){.triad{grid-template-columns:1fr}}
+  .triad div{padding:18px 20px;border-right:1px solid var(--line)}
+  .triad div:last-child{border-right:none}
+  .triad .t{font-family:'Space Grotesk',sans-serif;font-size:10px;letter-spacing:.16em;color:var(--accent);font-weight:700}
+  .triad .v{font-family:'Noto Serif KR',serif;font-size:19px;font-weight:700;margin:5px 0 3px}
+  .triad .d{font-size:12px;color:var(--muted)}
+
+  /* BRIDGE */
+  .bridge{margin:18px 0 6px;background:var(--ink);color:var(--paper);padding:26px 28px;border-radius:4px}
+  .bridge .bt{font-family:'Space Grotesk',sans-serif;font-size:10.5px;letter-spacing:.2em;color:var(--accent-2);font-weight:700;margin-bottom:16px}
+  .bflow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
+  .bnode{background:rgba(54,160,133,.14);border:1px solid rgba(54,160,133,.4);padding:9px 13px;border-radius:4px;font-weight:500}
+  .bnode small{display:block;font-size:10px;color:#9fc4ba;font-weight:300;margin-top:2px}
+  .bop{font-family:'Space Grotesk',sans-serif;color:var(--accent-2);font-weight:700;font-size:16px}
+  .bnode.fin{background:var(--accent);border-color:var(--accent-2)}
+  .bnote{margin-top:14px;font-size:12px;color:#aeb8b0;font-weight:300}
+
+  .rail{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--line);padding:13px 0;backdrop-filter:blur(4px)}
+  .rail-inner{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+  .rail-inner::-webkit-scrollbar{display:none}
+  .pill{flex:0 0 auto;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:500;padding:6px 12px;border:1px solid var(--line);border-radius:40px;color:var(--muted);cursor:pointer;white-space:nowrap;transition:.2s;background:transparent}
+  .pill:hover{border-color:var(--accent);color:var(--accent)}
+  .pill b{color:var(--accent);font-weight:700;margin-right:5px}
+
+  .phases{padding:42px 0 16px}
+  .phase{border:1px solid var(--line);background:rgba(255,255,255,.5);margin-bottom:13px;opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease,border-color .25s}
+  .phase.show{opacity:1;transform:none}
+  .phase.open{border-color:var(--ink)}
+  .phase-head{display:grid;grid-template-columns:70px 1fr auto;align-items:center;gap:18px;padding:21px 26px;cursor:pointer}
+  .num{font-family:'Space Grotesk',sans-serif;font-size:29px;font-weight:700;color:var(--accent);line-height:1}
+  .num small{display:block;font-size:8.5px;letter-spacing:.14em;color:var(--muted);margin-top:5px;font-weight:500}
+  .phase-title{font-family:'Noto Serif KR',serif;font-weight:700;font-size:20px;letter-spacing:-.01em}
+  .phase-sub{font-size:12.5px;color:var(--muted);font-weight:300;margin-top:3px}
+  .phase-right{display:flex;align-items:center;gap:16px}
+  .out{font-family:'Space Grotesk',sans-serif;font-size:11px;color:var(--ink);background:var(--paper-2);padding:5px 11px;border-radius:4px;white-space:nowrap}
+  .chev{font-size:18px;color:var(--muted);transition:transform .3s}
+  .phase.open .chev{transform:rotate(90deg);color:var(--accent)}
+  .phase-body{max-height:0;overflow:hidden;transition:max-height .45s ease}
+  .phase.open .phase-body{max-height:1600px}
+  .body-inner{padding:4px 26px 28px;border-top:1px dashed var(--line);margin:0 26px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:20px}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}.phase-head{grid-template-columns:50px 1fr;gap:13px}.phase-right{grid-column:1/-1;justify-content:flex-end}}
+  .block h4{font-family:'Space Grotesk',sans-serif;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:9px;font-weight:700}
+  .block ul{list-style:none}
+  .block li{font-size:13.5px;padding:5px 0 5px 18px;position:relative;color:var(--ink-2)}
+  .block li::before{content:'';position:absolute;left:0;top:13px;width:6px;height:6px;background:var(--accent);transform:rotate(45deg)}
+  .deliver li::before{background:var(--gold)}
+  .why{margin-top:22px;background:rgba(31,107,90,.07);border-left:3px solid var(--accent);padding:13px 18px;font-size:13px;color:var(--ink-2)}
+  .why b{color:var(--accent);font-family:'Noto Serif KR',serif}
+  .ex{margin-top:12px;background:var(--ink);color:#dbe3dd;padding:13px 18px;border-radius:3px;font-size:12.5px;font-weight:300}
+  .ex b{color:var(--accent-2);font-family:'Space Grotesk',sans-serif;font-size:10px;letter-spacing:.14em;display:block;margin-bottom:5px}
+  .pitfall{margin-top:12px;border-left:3px solid var(--red);background:rgba(156,58,50,.06);padding:12px 18px;font-size:13px;color:var(--ink-2)}
+  .pitfall b{color:var(--red);font-family:'Noto Serif KR',serif}
+
+  .critical{margin:48px 0 28px;background:var(--ink);color:var(--paper);border-radius:4px;padding:42px 40px;position:relative;overflow:hidden}
+  .critical::after{content:'';position:absolute;right:-50px;top:-50px;width:220px;height:220px;border:1px solid rgba(54,160,133,.22);border-radius:50%}
+  .critical .eyebrow{color:var(--accent-2)}
+  .critical h2{font-family:'Noto Serif KR',serif;font-weight:700;font-size:26px;margin:12px 0 22px;letter-spacing:-.01em}
+  .crit-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:720px){.crit-grid{grid-template-columns:1fr}.critical{padding:30px 24px}}
+  .crit-card{border:1px solid rgba(241,242,238,.15);padding:19px;border-radius:3px}
+  .crit-card .k{font-family:'Space Grotesk',sans-serif;color:var(--accent-2);font-size:13px;font-weight:700;margin-bottom:8px}
+  .crit-card p{font-size:13.5px;font-weight:300;color:#cdd6cf}
+
+  .questions{margin:28px 0 64px}
+  .questions h3{font-family:'Noto Serif KR',serif;font-size:19px;margin-bottom:14px}
+  .q{display:flex;gap:16px;padding:15px 0;border-bottom:1px solid var(--line)}
+  .q .qn{font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--accent);font-size:18px;flex:0 0 auto}
+  .q p{font-size:14.5px;color:var(--ink-2)}
+  footer{padding:24px 0 56px;border-top:2px solid var(--ink);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Financial Due Diligence · Execution Process</div>
+    <h1>FDD <span class="em">추진 프로세스</span></h1>
+    <p class="lede">재무실사의 본질은 '회계감사'가 아니다. 결국 세 개의 숫자 — 정상화 EBITDA · 순차입금 · 정상 운전자본 — 를 정밀하게 산정해, 매도자가 부른 가격을 검증 가능한 Equity Value로 환산하는 작업이다.</p>
+
+    <div class="triad">
+      <div><div class="t">① QUALITY OF EARNINGS</div><div class="v">Adjusted EBITDA</div><div class="d">멀티플이 곱해지는 이익 — 가격의 출발점</div></div>
+      <div><div class="t">② NET DEBT &amp; DLI</div><div class="v">순차입금 + 부채성 항목</div><div class="d">EV에서 차감 — 누락 시 과다 지급</div></div>
+      <div><div class="t">③ NET WORKING CAPITAL</div><div class="v">정상 운전자본(Peg)</div><div class="d">클로징 가격조정의 기준선</div></div>
+    </div>
+
+    <div class="bridge">
+      <div class="bt">EV → EQUITY VALUE BRIDGE · FDD가 만드는 가격 공식</div>
+      <div class="bflow">
+        <div class="bnode">Adjusted EBITDA<small>① QoE 산출</small></div>
+        <span class="bop">×</span>
+        <div class="bnode">Multiple<small>CDD·시장 검증</small></div>
+        <span class="bop">=</span>
+        <div class="bnode">EV<small>기업가치</small></div>
+        <span class="bop">−</span>
+        <div class="bnode">Net Debt &amp; DLI<small>② 차감</small></div>
+        <span class="bop">±</span>
+        <div class="bnode">NWC 조정<small>③ Peg 대비</small></div>
+        <span class="bop">=</span>
+        <div class="bnode fin">Equity Value<small>실제 지급액</small></div>
+      </div>
+      <div class="bnote">→ 이 공식의 모든 변수가 FDD의 산출물이다. 어느 하나가 틀리면 가격은 멀티플 배수만큼 흔들린다.</div>
+    </div>
+  </header>
+</div>
+
+<div class="rail"><div class="wrap"><div class="rail-inner" id="rail"></div></div></div>
+
+<div class="wrap">
+  <div class="phases" id="phases"></div>
+
+  <section class="critical">
+    <div class="eyebrow">Mentor's Note · 냉정한 관점</div>
+    <h2>두꺼운 FDD 보고서가 좋은 FDD는 아니다</h2>
+    <div class="crit-grid">
+      <div class="crit-card">
+        <div class="k">01 · 과거를 검증할 뿐이다</div>
+        <p>FDD는 '과거 3년 + LTM'의 질을 본다. 인수 후 실제 수익은 미래에서 나오고, 미래의 근거는 CDD(시장·경쟁우위)다. FDD만 두껍고 CDD가 얇으면, 검증된 과거 숫자를 비싸게 사는 것이다.</p>
+      </div>
+      <div class="crit-card">
+        <div class="k">02 · 정상화 조정의 방향성 편향</div>
+        <p>매수측 자문사는 EBITDA를 깎을 유인이, 매도측은 부풀릴 유인이 있다. 조정 항목 하나하나가 '경상적으로 반복되는가'라는 단일 기준을 통과하는지 직접 검증하라 — 자문사 표를 그대로 믿지 마라.</p>
+      </div>
+      <div class="crit-card">
+        <div class="k">03 · NWC Peg = 숨은 가격</div>
+        <p>운전자본 계절성이 큰 사업(수매·재고집중형)은 어느 시점을 기준으로 정상 NWC를 잡느냐에 따라 수십억이 움직인다. Peg 설정은 가치평가가 아니라 협상이다 — 보고서가 아니라 SPA 조항으로 다뤄라.</p>
+      </div>
+      <div class="crit-card">
+        <div class="k">04 · 발견을 가격에 못 박아라</div>
+        <p>가장 흔한 실패: 정교하게 분석해놓고 협상 테이블에서 반영하지 못하는 것. 모든 발견사항(부채성 항목, EBITDA 조정, 우발부채)은 가격 차감·진술보장·CP·에스크로 중 하나로 번역되어야 한다. 번역되지 않은 발견은 비싼 종이다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="questions">
+    <h3>더 나은 방향을 위한 질문</h3>
+    <div class="q"><div class="qn">Q1</div><p>지금 딜에서 <b>정상화 조정의 순방향</b>(EBITDA를 올리는 조정 vs 내리는 조정)이 한쪽으로 쏠려 있지 않은가? 한쪽으로만 조정됐다면, 그것은 분석이 아니라 결론을 위한 작업일 수 있다.</p></div>
+    <div class="q"><div class="qn">Q2</div><p>FDD에서 식별한 <b>Debt-like items</b>(전환사채·미지급세금·미지급배당·충당부채 등)가 빠짐없이 EV→Equity Bridge에 반영되고, <b>SPA의 가격조정/CP 조항</b>으로 연결되어 있는가?</p></div>
+    <div class="q"><div class="qn">Q3</div><p>FDD가 검증한 과거 마진 하락이 <b>'구조적'인지 '일시적'인지</b> 결론 냈는가? 이 판단이 곧 미래 추정과 멀티플의 정당성을 좌우한다 — 모호하게 남겨두면 가격 근거 전체가 흔들린다.</p></div>
+  </section>
+</div>
+
+<div class="wrap">
+  <footer>
+    <span>Financial Due Diligence Process · 8 Phases</span>
+    <span>방법론 기준 · QoE / Net Debt / NWC / FCFF</span>
+  </footer>
+</div>
+
+<script>
+const PHASES = [
+  {
+    n:"01", code:"SCOPING", out:"Scoping Memo",
+    title:"착수 & 범위 설정",
+    sub:"실사 목적 · 기준시점 · 대상기간 확정",
+    act:["실사 목적·기준시점(Cut-off)·대상기간(통상 3개년 + LTM) 확정","정보요청목록(IRL / PBC List) 작성·발송","실사팀 구성 및 매도측·자문사 협업 체계 수립","3대 산출물(Adj. EBITDA·Net Debt·NWC)의 정의 사전 합의"],
+    del:["Scoping Memo / Engagement Letter","정보요청목록(IRL · PBC)"],
+    why:"여기서 무엇을 '정상'으로 볼지의 기준이 정해진다. 범위가 좁으면 우발부채·특수관계자 거래를 통째로 놓친다.",
+    ex:null,
+    pit:"기준시점(Cut-off)과 LTM 정의를 매도측과 다르게 잡으면, 이후 모든 숫자가 어긋나 협상 단계에서 재작업한다."
+  },
+  {
+    n:"02", code:"DATABOOK", out:"Financial Databook",
+    title:"자료 수집 & 데이터북 구축",
+    sub:"VDR · 정합성 검증",
+    act:["VDR(가상데이터룸) 접근, 감사재무제표·시산표·총계정원장 수집","월별·세그먼트별 Databook 구축 (매출·원가·비용 분해)","감사재무제표 vs 관리회계(Management Accounts) vs 세무 정합성 검증","데이터 신뢰성 등급 분류 및 한계 명시"],
+    del:["Financial Databook (월별·세그먼트별)","데이터 정합성 검증 노트"],
+    why:"이후 모든 분석의 토대. 관리회계와 감사재무제표의 차이를 규명하지 못하면 분석 전체의 신뢰도가 무너진다.",
+    ex:null,
+    pit:"매도측이 제공한 가공 자료를 그대로 신뢰. 원천 데이터(GL)로 역산 검증하지 않으면 분식·오류를 그대로 가격에 반영한다."
+  },
+  {
+    n:"03", code:"QoE", out:"Adj. EBITDA Bridge",
+    title:"이익의 질 & EBITDA 정상화",
+    sub:"Quality of Earnings · 일회성·비경상 조정",
+    act:["Reported EBITDA → 일회성·비경상·비영업 항목 식별","정상화 조정: 일회성 비용, 비영업 손익, 회계정책 변경, 특수관계자 거래","Run-rate / Pro-forma 조정(중도 인수·매각·합병 반영)","Adjusted EBITDA Bridge 작성"],
+    del:["Quality of Earnings Report","Adjusted EBITDA Bridge"],
+    why:"멀티플이 곱해지는 바로 그 숫자. 1억의 조정이 곧 '멀티플 배수 × 1억'의 가격 차이를 만든다 — FDD에서 가장 민감한 단계.",
+    ex:"실제 예시 (Project Mammoth · EY) — Reported EBITDA에 임대료수익 제거, 의제매입세액공제, 일회성비용, 수출제비용을 조정해 LTM24 Adjusted EBITDA 129.5억 (margin 15.4%) 산출.",
+    pit:"정상화 조정이 한 방향(EBITDA 가산)으로만 쏠림. '경상적으로 반복되는가'라는 단일 잣대를 양방향으로 일관되게 적용하라."
+  },
+  {
+    n:"04", code:"REVENUE", out:"Revenue/Margin Bridge",
+    title:"매출 · 마진 분석",
+    sub:"Bridge · 세그먼트 수익성 · 추세 판별",
+    act:["매출 Bridge: 물량(Volume)·단가(Price)·믹스(Mix) 분해","세그먼트·채널별 수익성 및 집중도 분석","원가구조(원재료·노무·경비) 및 마진 추세 분석","매출 인식 정책 및 계절성 점검"],
+    del:["Revenue / Margin Bridge","세그먼트 수익성 분석"],
+    why:"마진 하락이 '구조적(원가전가력 부재)'인지 '일시적(일회성 요인)'인지 판별. 이 결론이 미래 추정과 멀티플의 정당성을 좌우한다.",
+    ex:"실제 예시 (Project Mammoth) — 물김·마른김 시세 상승으로 원재료비율 변동, EBITDA margin 18.8%(FY21)→14.6%(LTM24)로 4.3%p 하락을 단가·믹스 요인으로 분해.",
+    pit:"마진 하락을 '일시적'이라 결론짓고 추정에 회복을 가정. 구조적 하락을 일시적이라 우기면 추정 매출이 통째로 허구가 된다."
+  },
+  {
+    n:"05", code:"NWC", out:"NWC Peg",
+    title:"순운전자본(NWC) 분석",
+    sub:"계절성 · 정상 운전자본 수준 산정",
+    act:["NWC 구성(매출채권·재고·매입채무) 및 월별 추이 분석","계절성·일회성 변동 제거 후 정상 NWC 수준(Target/Peg) 산정","NWC 회전일수(DSO·DIO·DPO) 추세 분석","클로징 가격조정 메커니즘(완성정산) 연결안 마련"],
+    del:["NWC Analysis","NWC Peg (정상 운전자본)"],
+    why:"NWC Peg은 분석이 아니라 협상이다. 클로징 시점 실제 NWC가 Peg을 넘거나 못 미치면 그만큼 가격이 정산된다 — 수십억이 움직인다.",
+    ex:"실제 예시 (Project Mammoth) — 물김·마른김 수매시즌(11~4월) 집중으로 6월말 운전자본이 12월말 대비 낮게 형성. 1H24 NWC 변동 (-)140억의 계절성 영향 규명.",
+    pit:"계절성 큰 사업에서 단순 평균이나 특정 월말로 Peg을 잡음. 기준 시점 선택이 곧 가격이며, 매도측에 유리한 시점을 무심코 수용한다."
+  },
+  {
+    n:"06", code:"NET DEBT", out:"Net Debt & DLI",
+    title:"순차입금 & 부채성 항목",
+    sub:"Net Debt · Debt-like / Cash-like items",
+    act:["차입금·현금성자산 집계 → Net Debt 산정","Debt-like items 식별: 전환사채, 미지급세금·배당, 충당부채, 리스부채 등","Cash-like items 식별 및 분류 타당성 검증","EV → Equity Value Bridge 연결"],
+    del:["Net Debt & DLI Schedule","EV→Equity Bridge"],
+    why:"EV에서 차감되어 실제 지급액(Equity Value)을 결정. 부채성 항목 하나를 누락하면 그만큼 인수가를 과다 지급한다.",
+    ex:"실제 예시 (Project Mammoth) — Jun24 Net Debt 197.2억(유동성전환사채 108.6억 포함), DLI 조정 후 187.2억. 전환사채는 클로징 전 상환 가정, Nov24 보장수익률 반영 증가분 5.5억 별도 가산.",
+    pit:"전환사채·미지급배당·우발부채 같은 '숨은 부채'를 차입금만 보고 누락. 보장수익률·조기상환 조건까지 봐야 진짜 부담이 드러난다."
+  },
+  {
+    n:"07", code:"CASH FLOW", out:"FCFF Analysis",
+    title:"현금흐름 & FCFF 분석",
+    sub:"EBITDA → 현금 전환율 검증",
+    act:["EBITDA → FCFF 전환 분석(운전자본·CAPEX·법인세 차감)","현금흐름의 질 및 변동성 분석","배당·차입상환 이력 및 자금 사용처 추적","유지보수 CAPEX vs 성장 CAPEX 구분"],
+    del:["Cash Flow Analysis","FCFF Bridge"],
+    why:"회계이익이 실제 현금으로 전환되는지 검증. 전환율이 낮으면 부채상환·배당 여력이 약하다는 뜻 — 차입인수(LBO) 구조의 가능 여부를 결정한다.",
+    ex:"실제 예시 (Project Mammoth) — FY22~3Q24 누적 EBITDA 300억 대비 FCFF 193억, EBITDA 전환율 64.4%. 재고매입 시점차로 1H24는 (-), 3Q24 판매로 회복. 연 45억 배당 지속 확인.",
+    pit:"EBITDA만 보고 현금흐름을 안 봄. 운전자본에 현금이 묶이거나 CAPEX 부담이 크면, 좋은 EBITDA도 현금을 만들지 못한다."
+  },
+  {
+    n:"08", code:"REPORTING", out:"FDD Report · Issues List",
+    title:"보고 & 딜 반영",
+    sub:"Findings → 가격 · SPA 조항 번역",
+    act:["발견사항(Findings) 및 Issues List 정리","EV→Equity Bridge로 가격 영향 정량화","가격 차감·진술보장(R&W)·CP·에스크로 권고안 도출","SPA·협상팀에 인수조건 인풋 전달"],
+    del:["FDD Report (Final)","Issues List · Deal Adjustment 권고"],
+    why:"분석을 협상 무기로 전환하는 마지막 관문. 모든 발견은 가격·조건 중 하나로 번역되어야 하며, 번역되지 않으면 FDD 전체가 무의미해진다.",
+    ex:null,
+    pit:"정교한 분석을 보고서로만 남기고 협상 테이블에 못 박지 못함. Deal Fever 속에서 발견사항이 '참고용'으로 묻히는 것이 가장 흔한 가치파괴."
+  }
+];
+
+const railEl=document.getElementById('rail');
+const phasesEl=document.getElementById('phases');
+
+PHASES.forEach((p,i)=>{
+  const pill=document.createElement('div');
+  pill.className='pill';
+  pill.innerHTML=`<b>${p.n}</b>${p.title}`;
+  pill.onclick=()=>{const c=document.getElementById('ph'+i);c.querySelector('.phase').classList.add('open');c.scrollIntoView({behavior:'smooth',block:'center'});};
+  railEl.appendChild(pill);
+
+  const wrap=document.createElement('div');
+  wrap.id='ph'+i;
+  const ex = p.ex ? `<div class="ex"><b>실무 산출물 예시</b>${p.ex}</div>` : '';
+  wrap.innerHTML=`
+  <div class="phase">
+    <div class="phase-head">
+      <div class="num">${p.n}<small>${p.code}</small></div>
+      <div><div class="phase-title">${p.title}</div><div class="phase-sub">${p.sub}</div></div>
+      <div class="phase-right"><div class="out">${p.out}</div><div class="chev">›</div></div>
+    </div>
+    <div class="phase-body"><div class="body-inner">
+      <div class="grid">
+        <div class="block"><h4>핵심 활동</h4><ul>${p.act.map(a=>`<li>${a}</li>`).join('')}</ul></div>
+        <div class="block"><h4>주요 산출물</h4><ul class="deliver">${p.del.map(d=>`<li>${d}</li>`).join('')}</ul></div>
+      </div>
+      <div class="why"><b>왜 중요한가</b> · ${p.why}</div>
+      ${ex}
+      <div class="pitfall"><b>흔한 실패</b> · ${p.pit}</div>
+    </div></div>
+  </div>`;
+  phasesEl.appendChild(wrap);
+  const phase=wrap.querySelector('.phase');
+  wrap.querySelector('.phase-head').onclick=()=>phase.classList.toggle('open');
+});
+
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('show'),60);io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.phase').forEach(el=>io.observe(el));
+setTimeout(()=>document.querySelector('#ph0 .phase').classList.add('open'),400);
+</script>
+</body>
+</html>
